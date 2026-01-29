@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web de Jose Antonio Sierra</title>
+    <style>
+        /* 1. FONDO CON EFECTO VIENTO (CSS PURO) */
+        body {
+            margin: 0; height: 100vh; font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(-45deg, #4158D0, #C850C0, #FFCC70, #00DBDE);
+            background-size: 400% 400%;
+            animation: vientoAnimado 10s ease infinite;
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+
+        @keyframes vientoAnimado {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 2. MENÚ DE NAVEGACIÓN */
+        nav {
+            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(10px);
+            padding: 15px; display: flex; justify-content: center; gap: 15px;
+            z-index: 100; border-bottom: 2px solid #FFCC70;
+        }
+
+        nav a {
+            color: white; text-decoration: none; font-weight: bold;
+            padding: 10px 15px; border-radius: 10px; transition: 0.3s;
+        }
+
+        nav a:hover { background: #FFCC70; color: #333; }
+
+        /* 3. LÓGICA DE SECCIONES CON CSS (:target) */
+        .content-area {
+            flex-grow: 1; display: flex; justify-content: center; align-items: center;
+            position: relative;
+        }
+
+        section {
+            position: absolute; width: 380px;
+            background: rgba(20, 20, 40, 0.9); backdrop-filter: blur(20px);
+            padding: 40px; border-radius: 40px; text-align: center; color: white;
+            border: 3px solid #fff; box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+            
+            /* Efecto de transición */
+            opacity: 0; pointer-events: none; transform: scale(0.8);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Cambia de sección sin JS usando el ancla del URL */
+        section:target { opacity: 1; pointer-events: auto; transform: scale(1); }
+        
+        /* Muestra el Inicio por defecto */
+        #inicio { opacity: 1; pointer-events: auto; transform: scale(1); }
+        #inicio:has(~ section:target) { opacity: 0; pointer-events: none; }
+
+        /* 4. ESTILOS DE IMÁGENES Y TEXTOS */
+        .img-login {
+            width: 140px; height: 140px; border-radius: 50%; /* REDONDA Y GRANDE */
+            border: 4px solid #fff; margin-bottom: 15px; object-fit: cover;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+        }
+
+        .img-servicios {
+            width: 100%; height: 160px; border-radius: 20px; /* DIFERENTE IMAGEN */
+            margin-bottom: 15px; object-fit: cover; border: 2px solid #00DBDE;
+        }
+
+        .nombre-completo { 
+            text-decoration: underline; color: #FFCC70; 
+            font-size: 24px; margin-bottom: 20px; display: block;
+        }
+
+        input {
+            width: 100%; padding: 12px; margin-bottom: 15px;
+            border-radius: 10px; border: none; box-sizing: border-box;
+            background: #fdfdfd; font-size: 16px;
+        }
+
+        .btn-universal {
+            width: 100%; padding: 15px; background: #FFCC70;
+            border: none; border-radius: 12px; font-weight: bold; cursor: pointer;
+            font-size: 16px; transition: 0.3s;
+        }
+
+        .btn-universal:hover { transform: scale(1.05); background: #00DBDE; }
+
+        /* CONTACTO ESTILIZADO */
+        .contact-box { text-align: left; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 20px; }
+        .person { margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; }
+        .name { color: #FFCC70; font-weight: bold; display: block; }
+        .phone { color: #00DBDE; font-family: 'Courier New', monospace; font-size: 18px; }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#modelos">Modelos</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="content-area">
+        
+        <section id="inicio">
+            <img src="imagen de ippo.jpg" class="img-login">
+            <span class="nombre-completo">Bienvenido, Jose Antonio Sierra</span>
+            <form action="#">
+                <input type="email" placeholder="Correo electrónico" value="jose@ejemplo.com">
+                <input type="password" value="carro1234567">
+                <button type="submit" class="btn-universal">Ingresar al Sistema</button>
+            </form>
+        </section>
+
+        <section id="servicios">
+            <h2 style="text-decoration: underline; margin-bottom: 20px;">Nuestros Servicios</h2>
+            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=500" class="img-servicios" alt="Tech">
+            <p>Desarrollo de interfaces modernas y soluciones digitales 2026.</p>
+        </section>
+
+        <section id="modelos">
+            <h2 style="text-decoration: underline;">Orden de Modelos</h2>
+            <div style="font-size: 90px; font-weight: bold; color: #00DBDE; text-shadow: 0 0 20px rgba(0,219,222,0.5);">#001</div>
+            <p>Sistema de gestión exclusivo.</p>
+        </section>
+
+        <section id="contacto">
+            <h2 style="text-decoration: underline; margin-bottom: 25px;">Contacto Directo</h2>
+            <div class="contact-box">
+                <div class="person">
+                    <span class="name">Jose</span>
+                    <span class="phone">📞 829 441 9900</span>
+                </div>
+                <div class="person">
+                    <span class="name">Denis</span>
+                    <span class="phone">📞 809 598 5600</span>
+                </div>
+                <div class="person">
+                    <span class="name">Joan</span>
+                    <span class="phone">📞 809 578 8800</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
